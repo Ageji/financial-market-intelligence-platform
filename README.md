@@ -45,3 +45,25 @@ Python, pandas, yfinance (unofficial Yahoo Finance library), PostgreSQL 16, Dock
 - Prices are greater than zero
 - High and low are consistent with open and close
 - Volume is not negative
+
+## Orchestration with Airflow (in progress)
+
+The DAG `stock_pipeline` runs three tasks in order:
+
+extract → load → check
+
+It is scheduled for 23:00 UTC on weekdays. If one task fails, the tasks after it do not run.
+
+### Networking note
+
+- From my laptop, the scripts connect to PostgreSQL at `localhost:5440`.
+- From inside Docker, Airflow connects at `postgres:5432`.
+
+The scripts read `DB_HOST` and `DB_PORT`, so the same code works in both places.
+
+## Next steps
+
+- Test the Airflow pipeline
+- Build a star schema with dbt
+- Create Power BI and Streamlit dashboards
+- Add news ingestion with Kafka and Spark
