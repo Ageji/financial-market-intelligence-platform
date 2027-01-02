@@ -24,8 +24,8 @@ columns = ["ticker", "Date", "Open", "High", "Low", "Close", "Volume"]
 rows = df[columns].astype(object).values.tolist()
 
 conn = psycopg2.connect(
-    host="localhost",
-    port=5440,
+    host=os.getenv("DB_HOST", "localhost"),
+    port=int(os.getenv("DB_PORT", "5440")),
     dbname=os.getenv("POSTGRES_DB"),
     user=os.getenv("POSTGRES_USER"),
     password=os.getenv("POSTGRES_PASSWORD")

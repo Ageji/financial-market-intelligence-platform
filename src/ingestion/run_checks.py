@@ -10,8 +10,8 @@ load_dotenv(".env")
 query = Path("sql/checks/quality_checks.sql").read_text(encoding="utf-8")
 
 conn = psycopg2.connect(
-    host="localhost",
-    port=5440,
+    host=os.getenv("DB_HOST", "localhost"),
+    port=int(os.getenv("DB_PORT", "5440")),
     dbname=os.getenv("POSTGRES_DB"),
     user=os.getenv("POSTGRES_USER"),
     password=os.getenv("POSTGRES_PASSWORD"),
